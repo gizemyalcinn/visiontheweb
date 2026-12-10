@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+_eski/
+.vercel/
+*.log
+.env*
+.claude/
+.impeccable/hook.cache.json
