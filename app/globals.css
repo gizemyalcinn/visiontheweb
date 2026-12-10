@@ -508,6 +508,17 @@ kbd { font-family: var(--grot); font-size: .8rem; font-weight: 600; padding: 2px
 .glit-jar canvas { width: 96px; height: 150px; display: block; }
 
 .glit.poured .glit-tip { display: none; }
+/* fosforlu kalem */
+.hl { position: absolute; inset: 0; z-index: 5; cursor: none; touch-action: none; }
+.hl-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ws-mat:has(.hl:not([hidden])) .ws-hint { visibility: hidden; }
+.hl-tray { cursor: auto; }
+.hl.drawn .glit-tip { display: none; }
+.hl-pen { position: absolute; left: 0; top: 0; width: 40px; height: 124px; pointer-events: none; transform-origin: 20px 124px; filter: drop-shadow(6px 10px 8px rgba(0,0,0,.35)); transition: opacity .15s; z-index: 2; }
+.hl-pen svg { display: block; }
+.hl-custom { position: relative; overflow: hidden; background: conic-gradient(#ff5a5a, #ffd23f, #7df36b, #5ed3ff, #c39bff, #ff5a5a); }
+.hl-custom input { position: absolute; inset: -6px; opacity: 0; cursor: pointer; }
+.hl-custom.is-on { outline-color: var(--saff); }
 /* birlikte düzenleme */
 .co-wrap { position: relative; }
 .co-pop.pop-left { right: auto; left: 0; }
