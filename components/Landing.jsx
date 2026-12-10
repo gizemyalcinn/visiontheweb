@@ -197,7 +197,7 @@ export default function Landing({ lang }) {
       <footer className="foot">
         <p>{c.footer}</p>
         <p className="foot-links"><a href={`/${lang}/${LEGAL[lang].slug}/`}>{LEGAL[lang].title}</a><a href={REPO_ISSUES} rel="noopener noreferrer" target="_blank">GitHub</a></p>
-        <p className="foot-mark">visiontheweb 2027<span className="foot-gift">{c.dedication} <img className="foot-pic" src="/gizmo.webp" width="240" height="177" alt="" loading="lazy" decoding="async" /></span></p>
+        <p className="foot-mark">visiontheweb 2027<span className="foot-gift">{c.dedication}</span></p>
       </footer>
     </>
   );
