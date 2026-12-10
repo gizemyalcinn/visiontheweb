@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { LEGAL, REPO_ISSUES } from '../../../lib/legal';
+import ClearData from '../../../components/ClearData';
 
 export function generateStaticParams() {
   return Object.entries(LEGAL).map(([lang, L]) => ({ lang, doc: L.slug }));
@@ -32,6 +33,7 @@ export default async function LegalPage({ params }) {
           <section key={h}>
             <h2>{h}</h2>
             {ps.map((p) => <p key={p}>{p}</p>)}
+            {(h === 'Verilerini silmek' || h === 'Deleting your data') && <ClearData lang={lang} />}
           </section>
         ))}
         <p><a className="btn btn-post" href={REPO_ISSUES} rel="noopener noreferrer" target="_blank">{L.contact}</a></p>

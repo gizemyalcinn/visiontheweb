@@ -8,7 +8,7 @@ export const metadata = {
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }], apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',
 };
-export const viewport = { themeColor: '#2A1659', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#2A1659', width: 'device-width', initialScale: 1, viewportFit: 'cover', colorScheme: 'light' };
 
 export default function RootLayout({ children }) {
   return (
