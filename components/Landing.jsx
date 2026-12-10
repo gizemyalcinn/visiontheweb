@@ -159,7 +159,6 @@ export default function Landing({ lang }) {
                     <Art className="step-art" />
                     <h3><span className="step-n">{i + 1}</span>{s.t}</h3>
                     <p>{s.d}</p>
-                    <span className="step-denom" aria-hidden="true">27</span>
                   </li>
                 );
               })}

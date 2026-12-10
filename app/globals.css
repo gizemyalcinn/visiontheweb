@@ -192,7 +192,7 @@ p { text-wrap: pretty; }
 .d-steps { width: 40px; right: -52px; top: -14px; }
 .steps-shadow { filter: var(--shadow-stamp); max-width: 1180px; transform: rotate(-.8deg); }
 .steps { --r: 8px; list-style: none; margin: 0; display: grid; grid-template-columns: 1.3fr 1fr 1.15fr; }
-.step { position: relative; padding: 22px 24px 64px; border: 2px solid var(--ink); border-radius: 4px; margin: 6px; }
+.step { position: relative; padding: 22px 24px 26px; border: 2px solid var(--ink); border-radius: 4px; margin: 6px; }
 .step + .step::before {
   content: ''; position: absolute; left: -16px; top: -10px; bottom: -10px; width: 10px;
   background: radial-gradient(circle, var(--mint) 3.4px, transparent 4px) center top / 10px 12px repeat-y;
@@ -204,10 +204,6 @@ p { text-wrap: pretty; }
 .step h3 { display: flex; align-items: baseline; gap: 10px; font-size: 1.4rem; letter-spacing: -.015em; }
 .step-n { font-family: var(--poster); font-weight: 900; font-size: 2.3rem; line-height: 1; color: var(--tomato-deep); }
 .step p { margin: .6rem 0 0; color: var(--ink-soft); line-height: 1.5; max-width: 34ch; }
-.step-denom { position: absolute; right: 16px; bottom: 10px; font-family: var(--poster); font-weight: 900; font-size: 2.6rem; line-height: 1; transform: rotate(-6deg); }
-.s1 .step-denom { color: var(--tomato-deep); }
-.s2 .step-denom { color: var(--ultra); }
-.s3 .step-denom { color: var(--emer); }
 
 /* ---------- zarf kapanışı ---------- */
 .envelope-wrap { --sheet: var(--butter); padding: clamp(80px, 12vw, 160px) clamp(18px, 4vw, 56px); }
