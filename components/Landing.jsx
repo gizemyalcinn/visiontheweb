@@ -132,7 +132,6 @@ export default function Landing({ lang }) {
                   <button className="btn btn-post" onClick={() => fileRef.current && fileRef.current.click()}>{c.dropButton}</button>
                   <a className="text-link" href="#atolye" onClick={startBlank}>{c.dropBlank}</a>
                 </div>
-                <p className="drop-privacy">{c.dropPrivacy}</p>
                 <span className="denom" aria-hidden="true">27</span>
                 <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => { sendFiles(e.target.files); e.target.value = ''; }} />
               </div>
