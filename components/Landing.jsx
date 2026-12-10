@@ -3,7 +3,7 @@ import { LEGAL, REPO_ISSUES } from '../lib/legal';
 import { useEffect, useRef, useState } from 'react';
 import { COPY } from '../lib/i18n';
 import { Star, Sparkle, Squiggle, Heart, Swirl, Smiley } from './Doodles';
-import { DawnEngraving, SeaEngraving, ShoeEngraving, StudioEngraving, SheetEngraving, ScissorsEngraving, EnvelopeEngraving } from './Engravings';
+import { DawnEngraving, DreamEngraving, PolaroidEngraving, ChecklistEngraving, SheetEngraving, ScissorsEngraving, EnvelopeEngraving } from './Engravings';
 
 function Postmark({ top, bottom, className }) {
   return (
@@ -130,9 +130,9 @@ export default function Landing({ lang }) {
               </div>
             </div></div>
             <Postmark className="hero-postmark" top={c.postmarkTop} bottom={c.postmarkBottom} />
-            <figure className="mini-stamp m1"><div className="perf"><div className="stamp-inner"><SeaEngraving className="mini-art" /><figcaption>{c.stamps[0]}</figcaption></div></div></figure>
-            <figure className="mini-stamp m2"><div className="perf"><div className="stamp-inner"><ShoeEngraving className="mini-art" /><figcaption>{c.stamps[1]}</figcaption></div></div></figure>
-            <figure className="mini-stamp m3"><div className="perf"><div className="stamp-inner"><StudioEngraving className="mini-art" /><figcaption>{c.stamps[2]}</figcaption></div></div></figure>
+            <figure className="mini-stamp m1"><div className="perf"><div className="stamp-inner"><DreamEngraving className="mini-art" /><figcaption>{c.stamps[0]}</figcaption></div></div></figure>
+            <figure className="mini-stamp m2"><div className="perf"><div className="stamp-inner"><PolaroidEngraving className="mini-art" /><figcaption>{c.stamps[1]}</figcaption></div></div></figure>
+            <figure className="mini-stamp m3"><div className="perf"><div className="stamp-inner"><ChecklistEngraving className="mini-art" /><figcaption>{c.stamps[2]}</figcaption></div></div></figure>
           </div>
 
           <Heart className="doodle d-hero-heart" color="#2A1659" fill="#FFA8D2" />

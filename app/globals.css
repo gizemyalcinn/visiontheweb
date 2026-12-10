@@ -168,7 +168,7 @@ p { text-wrap: pretty; }
 .m3 .stamp-inner { background: var(--butter); }
 
 .year {
-  position: absolute; left: clamp(12px, 3.4vw, 50px); bottom: -.12em; margin: 0; z-index: 1;
+  position: absolute; left: clamp(12px, 3.4vw, 50px); bottom: clamp(40px, 5vw, 72px); margin: 0; z-index: 1;
   font-family: var(--poster); font-weight: 900; font-size: clamp(7.5rem, 17vw, 17rem); line-height: .8; letter-spacing: -.01em;
   color: var(--butter); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
   pointer-events: none; user-select: none; transform: rotate(-3deg); transform-origin: left bottom;
@@ -246,7 +246,7 @@ p { text-wrap: pretty; }
   .d-hero-swirl { display: none; }
 }
 @media (max-width: 560px) {
-  .hero { padding-bottom: 150px; }
+  .hero { padding-bottom: 190px; }
   .hero-art { aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; align-items: start; }
   .hero-stamp-wrap { position: relative; left: auto; top: auto; width: 100%; grid-column: 1 / -1; transform: rotate(-1.5deg); }
   .hero-stamp .stamp-inner { padding: 16px 16px 18px; }

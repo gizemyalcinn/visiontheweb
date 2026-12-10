@@ -49,55 +49,8 @@ export function DawnEngraving({ className }) {
   );
 }
 
-/* deniz: dalgalar ve yelken */
-export function SeaEngraving({ className }) {
-  return (
-    <svg className={className} viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
-      <defs><Hatch id="sh1" angle={-40} gap={2.6} w={0.8} /></defs>
-      <circle cx="84" cy="34" r="13" strokeWidth="1.3" />
-      <path d="M71 34a13 13 0 0 0 26 0" fill="url(#sh1)" stroke="none" />
-      <path d="M44 74 L44 30 L66 72 Z" fill="url(#sh1)" strokeWidth="1.3" />
-      <path d="M40 74 L28 44 L40 34" strokeWidth="1.3" />
-      <path d="M26 76 h44 l-6 8 h-32 z" strokeWidth="1.3" fill="#FFF6E4" />
-      {[90, 98, 106, 114].map((y, i) => (
-        <path key={y} d={`M${-4 + i * 3} ${y} q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0`} strokeWidth="1.1" />
-      ))}
-    </svg>
-  );
-}
 
-/* ilk maraton: kurdeleli madalya */
-export function ShoeEngraving({ className }) {
-  return (
-    <svg className={className} viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
-      <defs><Hatch id="rh1" angle={45} gap={2.6} w={0.8} /><Hatch id="rh2" angle={-45} gap={2.6} w={0.8} /></defs>
-      <path d="M36 10 L56 58 L66 52 L48 10 Z" fill="url(#rh1)" strokeWidth="1.3" />
-      <path d="M84 10 L64 58 L54 52 L72 10 Z" fill="#FFF6E4" strokeWidth="1.3" />
-      <path d="M84 10 L64 58 L54 52 L72 10 Z" fill="url(#rh2)" stroke="none" opacity=".5" />
-      <circle cx="60" cy="80" r="26" fill="#FFF6E4" strokeWidth="1.5" />
-      <circle cx="60" cy="80" r="19" strokeWidth="1.1" />
-      <path d="M60 66 l4 9 h9.5 l-7.7 5.6 3 9.2 -8.8 -5.6 -8.8 5.6 3 -9.2 -7.7 -5.6 h9.5 z" fill="url(#rh1)" strokeWidth="1.1" />
-    </svg>
-  );
-}
 
-/* kendi atölyem: tezgâhta seramik vazo ve kupa */
-export function StudioEngraving({ className }) {
-  return (
-    <svg className={className} viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
-      <defs><Hatch id="ph1" angle={-50} gap={2.6} w={0.8} /><Hatch id="ph2" angle={0} gap={3} w={0.7} /></defs>
-      <path d="M46 28 h20 M48 28 C48 40 36 48 36 66 C36 82 44 92 56 92 C68 92 76 82 76 66 C76 48 64 40 64 28" fill="#FFF6E4" strokeWidth="1.4" />
-      <path d="M62 34 C66 44 74 52 74 66 C74 80 68 88 60 90" fill="none" stroke="none" />
-      <path d="M60 40 C66 48 74 54 74 68 C74 82 68 90 58 91 C66 84 68 74 66 64 C64 54 60 48 60 40 Z" fill="url(#ph1)" stroke="none" />
-      <path d="M38 62 h36" strokeWidth="1" />
-      <path d="M82 72 h18 v20 h-18 z" fill="#FFF6E4" strokeWidth="1.3" />
-      <path d="M100 76 c8 0 8 12 0 12" strokeWidth="1.3" />
-      <path d="M86 66 c-2 -4 2 -6 0 -10 M94 66 c-2 -4 2 -6 0 -10" strokeWidth="1" />
-      <path d="M10 92 h100" strokeWidth="1.4" />
-      <rect x="10" y="92" width="100" height="12" fill="url(#ph2)" stroke="none" />
-    </svg>
-  );
-}
 
 /* adım pulları için küçük çizimler */
 export function SheetEngraving({ className }) {
@@ -131,6 +84,63 @@ export function EnvelopeEngraving({ className }) {
       <path d="M16 92 L50 62 M104 92 L70 62" strokeWidth="1" />
       <rect x="80" y="40" width="18" height="20" fill="url(#nh1)" strokeWidth="1.1" />
       <path d="M26 46 h28 M26 52 h20" strokeWidth="1" />
+    </svg>
+  );
+}
+
+/* hayal et: hilal, kayan yıldız ve küçük yıldızlar */
+export function DreamEngraving({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+      <defs><Hatch id="mh1" angle={-40} gap={2.6} w={0.8} /></defs>
+      <path d="M40 18 a26 26 0 1 0 22 40 a22 22 0 1 1 -22 -40 Z" fill="url(#mh1)" strokeWidth="1.4" />
+      <path d="M84 74 l4.6 9.4 10.4 1.5 -7.5 7.3 1.8 10.3 -9.3 -4.9 -9.3 4.9 1.8 -10.3 -7.5 -7.3 10.4 -1.5 z" fill="#FFE27A" strokeWidth="1.4" />
+      <path d="M74 70 L46 88 M78 64 L56 74 M70 78 L52 96" strokeWidth="1.1" />
+      <path d="M92 22 v10 M87 27 h10" strokeWidth="1.2" />
+      <path d="M100 50 v6 M97 53 h6" strokeWidth="1.1" />
+      <circle cx="70" cy="30" r="1.6" fill={INK} stroke="none" />
+      <circle cx="22" cy="78" r="1.6" fill={INK} stroke="none" />
+      <circle cx="30" cy="102" r="1.3" fill={INK} stroke="none" />
+    </svg>
+  );
+}
+
+/* biriktir: bantla tutturulmuş bir polaroid */
+export function PolaroidEngraving({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+      <defs><Hatch id="ph3" angle={35} gap={2.6} w={0.8} /><Hatch id="ph4" angle={-35} gap={2.2} w={0.8} /></defs>
+      <g transform="rotate(-6 60 62)">
+        <rect x="24" y="22" width="72" height="84" rx="2" fill="#FFF6E4" strokeWidth="1.4" />
+        <rect x="31" y="29" width="58" height="54" fill="#BFE6FF" strokeWidth="1.1" />
+        <circle cx="74" cy="43" r="7" fill="#FFE27A" strokeWidth="1.1" />
+        <path d="M31 83 L48 58 L60 72 L70 62 L89 83 Z" fill="url(#ph3)" strokeWidth="1.1" />
+        <path d="M38 94 q6 -4 12 0 t12 0" strokeWidth="1.1" />
+      </g>
+      <path d="M44 12 L76 18 L73 30 L41 24 Z" fill="#FFA8D2" strokeWidth="1.2" />
+      <path d="M44 12 L76 18 L73 30 L41 24 Z" fill="url(#ph4)" stroke="none" opacity=".45" />
+    </svg>
+  );
+}
+
+/* gerçekleştir: iki maddesi işaretlenmiş liste ve kalem */
+export function ChecklistEngraving({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+      <defs><Hatch id="ch1" angle={45} gap={2.6} w={0.8} /></defs>
+      <path d="M20 14 h64 v92 h-64 z" fill="#FFF6E4" strokeWidth="1.4" />
+      {[32, 56, 80].map((y, i) => (
+        <g key={y}>
+          <rect x="28" y={y - 7} width="12" height="12" rx="2" strokeWidth="1.2" />
+          <path d={`M46 ${y} h${i === 2 ? 22 : 30}`} strokeWidth="1.1" />
+          {i < 2 && <path d={`M29 ${y - 2} l5 6 l10 -14`} stroke="#FF5A36" strokeWidth="2.2" />}
+        </g>
+      ))}
+      <g transform="rotate(35 94 70)">
+        <rect x="88" y="30" width="12" height="62" fill="url(#ch1)" strokeWidth="1.3" />
+        <path d="M88 92 l6 12 l6 -12" fill="#FFF6E4" strokeWidth="1.3" />
+        <path d="M88 30 h12 v-6 h-12 z" fill="#FFA8D2" strokeWidth="1.2" />
+      </g>
     </svg>
   );
 }
