@@ -325,6 +325,11 @@ p { text-wrap: pretty; }
 .phrase-cat { margin: 14px 0 6px; font-size: .82rem; font-weight: 700; color: var(--on-navy-soft); }
 .phrase { display: block; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 4px; border: 0; border-radius: 8px; background: transparent; color: var(--paper); font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 1.12rem; line-height: 1.25; }
 .phrase:hover { background: var(--navy-3); }
+.angels { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin-top: 10px; }
+.angel { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; padding: 10px 6px 8px; border: 1px solid var(--navy-3); border-radius: 10px; background: transparent; color: var(--paper); cursor: pointer; transition: background .15s, border-color .15s; }
+.angel b { font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 1.45rem; line-height: 1; letter-spacing: .02em; }
+.angel span { font-size: .7rem; line-height: 1.2; text-align: center; color: var(--on-navy-soft); }
+.angel:hover { background: var(--navy-3); border-color: var(--on-navy-soft); }
 .word-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .ws-drawer h4.stk-h { margin: 16px 0 6px; font-size: .86rem; letter-spacing: .02em; opacity: .85; }
