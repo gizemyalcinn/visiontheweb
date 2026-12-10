@@ -545,3 +545,21 @@ kbd { font-family: var(--grot); font-size: .8rem; font-weight: 600; padding: 2px
 .co-cur span { position: absolute; left: 16px; top: 16px; padding: 2px 7px; border-radius: 6px; color: #fff; font-size: .74rem; font-weight: 600; white-space: nowrap; }
 .co-cur.is-idle { opacity: .25; }
 @media (prefers-reduced-motion: reduce) { .co-cur { transition: none; } }
+
+/* alt sayfalar: gizlilik, 404 */
+.foot-links { display: flex; gap: 18px; }
+.foot-links a { color: var(--paper); text-underline-offset: 3px; }
+.legal { max-width: 68ch; margin: 0 auto; padding: clamp(28px, 6vw, 72px) clamp(18px, 4vw, 32px) 80px; color: var(--ink); }
+.legal h1 { font-family: var(--poster); font-weight: 900; font-size: clamp(2.6rem, 8vw, 4.4rem); line-height: .95; margin: 18px 0 6px; text-transform: uppercase; }
+.legal h2 { font-size: 1.2rem; margin: 34px 0 8px; }
+.legal p { margin: 0 0 12px; max-width: 64ch; }
+.legal-date { color: var(--ink-soft); font-size: .9rem; }
+.legal-back { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.legal .btn { margin-top: 22px; }
+.nf { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 40px 20px; text-align: center; color: var(--ink); }
+.nf-stamp { font-family: var(--poster); font-weight: 900; font-size: clamp(5rem, 22vw, 11rem); line-height: 1; color: var(--verm); padding: 10px 28px; background: var(--paper); border: 3px dashed var(--ink); transform: rotate(-4deg); margin-bottom: 18px; }
+.nf h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0; }
+.nf p { margin: 0; max-width: 46ch; }
+.nf-en { color: var(--ink-soft); font-size: .95rem; }
+.nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px !important; }
+.nf-alt { background: transparent; color: var(--ink); border: 2px solid var(--ink); }

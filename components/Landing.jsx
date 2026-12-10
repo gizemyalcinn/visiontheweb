@@ -1,4 +1,5 @@
 'use client';
+import { LEGAL, REPO_ISSUES } from '../lib/legal';
 import { useEffect, useRef, useState } from 'react';
 import { COPY } from '../lib/i18n';
 import { Star, Sparkle, Squiggle, Heart, Swirl, Smiley } from './Doodles';
@@ -187,6 +188,7 @@ export default function Landing({ lang }) {
 
       <footer className="foot">
         <p>{c.footer}</p>
+        <p className="foot-links"><a href={`/${lang}/${LEGAL[lang].slug}/`}>{LEGAL[lang].title}</a><a href={REPO_ISSUES} rel="noopener noreferrer" target="_blank">GitHub</a></p>
         <p className="foot-mark">visiontheweb 2027</p>
       </footer>
     </>
