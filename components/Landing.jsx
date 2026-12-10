@@ -41,7 +41,6 @@ export default function Landing({ lang }) {
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   };
   const apiRef = useRef(null);
-  const fileRef = useRef(null);
   const statementRef = useRef(null);
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -91,10 +90,6 @@ export default function Landing({ lang }) {
     goWorkshop();
     try { if (apiRef.current) await apiRef.current.addFiles(files); } finally { setBusy(false); }
   };
-  const startBlank = async (e) => {
-    e.preventDefault(); goWorkshop();
-    if (apiRef.current) await apiRef.current.startBlank();
-  };
 
   const words = c.statement.split(' ');
 
@@ -129,11 +124,9 @@ export default function Landing({ lang }) {
                 <DawnEngraving className="dawn" />
                 <p className="drop-title">{busy ? c.dropBusy : c.dropTitle}</p>
                 <div className="drop-actions">
-                  <button className="btn btn-post" onClick={() => fileRef.current && fileRef.current.click()}>{c.dropButton}</button>
-                  <a className="text-link" href="#atolye" onClick={startBlank}>{c.dropBlank}</a>
+                  <a className="btn btn-post" href="#atolye" onClick={(e) => { e.preventDefault(); goWorkshop(); }}>{c.start}</a>
                 </div>
                 <span className="denom" aria-hidden="true">27</span>
-                <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => { sendFiles(e.target.files); e.target.value = ''; }} />
               </div>
             </div></div>
             <Postmark className="hero-postmark" top={c.postmarkTop} bottom={c.postmarkBottom} />
