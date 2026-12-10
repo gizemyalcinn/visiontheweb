@@ -401,6 +401,8 @@ kbd { font-family: var(--grot); font-size: .8rem; font-weight: 600; padding: 2px
 
 /* pencereler */
 .ws-modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; background: rgba(6, 10, 30, .72); }
+/* hidden özniteliği taşıyan her şey gerçekten gizli kalsın (display kuralları onu ezmesin) */
+[hidden] { display: none !important; }
 .ws-modal[hidden] { display: none; }
 .ws-card { width: min(980px, 100%); max-height: calc(100svh - 32px); overflow: auto; border-radius: 16px; background: var(--navy-2); color: var(--paper); box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7); }
 .ws-card header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--navy-3); }
