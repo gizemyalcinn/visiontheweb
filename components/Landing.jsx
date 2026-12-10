@@ -32,6 +32,14 @@ export default function Landing({ lang }) {
   const c = COPY[lang];
   const other = lang === 'tr' ? 'en' : 'tr';
   const wsRef = useRef(null);
+  // Logo aynı sayfaya bağlı: tıklayınca sayfa yeniden yüklenmesin (pano sıfırlanır, giriş animasyonları baştan oynar), yalnızca başa kaydır
+  const toTop = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  };
   const apiRef = useRef(null);
   const fileRef = useRef(null);
   const statementRef = useRef(null);
@@ -94,7 +102,7 @@ export default function Landing({ lang }) {
     <>
       <a className="skip" href="#atolye">{c.skip}</a>
       <header className="top">
-        <a className="wordmark" href={`/${lang}/`} aria-label="visiontheweb">visiontheweb</a>
+        <a className="wordmark" href={`/${lang}/`} aria-label="visiontheweb" onClick={toTop}>visiontheweb</a>
         <nav className="top-nav">
           <a href="#atolye">{c.navWorkshop}</a>
           <a className="lang" href={`/${other}/`} hrefLang={other} lang={other} aria-label={c.switchLabel}>{c.switchShort}</a>
@@ -189,7 +197,7 @@ export default function Landing({ lang }) {
       <footer className="foot">
         <p>{c.footer}</p>
         <p className="foot-links"><a href={`/${lang}/${LEGAL[lang].slug}/`}>{LEGAL[lang].title}</a><a href={REPO_ISSUES} rel="noopener noreferrer" target="_blank">GitHub</a></p>
-        <p className="foot-mark">visiontheweb 2027</p>
+        <p className="foot-mark">visiontheweb 2027<span className="foot-gift">{c.dedication} <Heart className="foot-heart" /></span></p>
       </footer>
     </>
   );
