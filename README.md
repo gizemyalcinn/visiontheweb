@@ -26,6 +26,7 @@ There's no account and no upload server: everything stays in your browser.
 ## Contents
 
 - [Highlights](#highlights)
+- [Made with visiontheweb](#made-with-visiontheweb)
 - [Features](#features)
   - [Templates](#templates)
   - [Photos, frames and cropping](#photos-frames-and-cropping)
@@ -60,6 +61,14 @@ There's no account and no upload server: everything stays in your browser.
 | **On‑device background removal** | Turn any photo into a sticker. U²‑Netp runs in WebAssembly on your own CPU. |
 | **Bilingual** | A fully localised Turkish and English interface. Switching languages keeps your board. |
 | **Zero backend** | A static site with no accounts, cookies or analytics. Boards are autosaved to IndexedDB. |
+
+---
+
+## Made with visiontheweb
+
+A real board by the author, made with the **Main character** template on the phone size and downloaded as a wallpaper.
+
+<p align="center"><img src="docs/screenshots/made-with-main-character.webp" alt="A finished phone wallpaper made with the Main character template: “Main character, Season 2027 · Episode 1”, five photos in rectangle and arch frames, and the line “I am the main character of my life.”" width="360"></p>
 
 ---
 
