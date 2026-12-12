@@ -15,6 +15,7 @@ There's no account and no upload server: everything stays in your browser.
 ![Konva 9](https://img.shields.io/badge/Konva-9-0D83CD)
 ![Static export](https://img.shields.io/badge/output-static%20export-6E56CF)
 ![Deployed on Vercel](https://img.shields.io/badge/deployed%20on-Vercel-000?logo=vercel)
+[![License: MIT](https://img.shields.io/badge/license-MIT-FFD166)](LICENSE)
 
 <img src="docs/screenshots/hero.webp" alt="visiontheweb landing page: “Design your 2027 vision board with your own photos.”" width="100%">
 
@@ -43,6 +44,7 @@ There's no account and no upload server: everything stays in your browser.
 - [Getting started](#getting-started)
 - [Deployment and security headers](#deployment-and-security-headers)
 - [Credits](#credits)
+- [License](#license)
 
 ---
 
@@ -307,6 +309,13 @@ Dependabot keeps npm dependencies and GitHub Actions up to date.
 - Typefaces: open‑licence fonts from [Google Fonts](https://fonts.google.com/), self‑hosted
 - Libraries: Next.js, React, Konva, GSAP, jsPDF, PeerJS and ONNX Runtime Web
 - The landing page illustrations and the drawn sticker set were made for this project.
+
+---
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+Third‑party assets in `public/` keep their own licences: Fluent Emoji (MIT), U²‑Netp (Apache 2.0) and the typefaces (SIL Open Font License). See the credits above.
 
 <div align="center">
 <br>

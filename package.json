@@ -2,6 +2,7 @@
   "name": "visiontheweb",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev -p 5528",
     "build": "next build",
