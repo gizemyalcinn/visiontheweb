@@ -55,7 +55,7 @@ There's no account and no upload server: everything stays in your browser.
 |---|---|
 | **29 templates + blank paper** | Each one has a hand‑built layout for landscape, plus phone‑specific layouts where a straight rotation wouldn't hold up. |
 | **15 crop shapes, 7 frames, 6 filters** | Cut photos into an arch, a stamp, a ticket, torn paper, a heart and more. Add polaroid captions, tape and pins. |
-| **Exact phone wallpaper sizes** | 12 model presets from iPhone 11 to 17, SE, Galaxy and Android. On a phone, the matching model is picked automatically. |
+| **Exact phone wallpaper sizes** | 18 model presets: iPhone 11 to 17, SE, Galaxy, Huawei and Android. On a phone, the matching model is picked automatically. |
 | **PNG · JPG · WEBP · PDF** | Export at 1× or 2×, optionally hiding empty frames. A4 boards come out as a print‑ready PDF. |
 | **Real‑time co‑editing** | Share an invite link and edit the same board with a friend. The connection is peer‑to‑peer, so photos never touch a server. |
 | **On‑device background removal** | Turn any photo into a sticker. U²‑Netp runs in WebAssembly on your own CPU. |
@@ -134,6 +134,12 @@ Choosing **Phone** opens a model picker, so the exported wallpaper matches the s
 | iPhone SE · 8 | 750 × 1334 |
 | Samsung Galaxy S23 · S24 · S25 | 1080 × 2340 |
 | Pixel · Xiaomi · Redmi · Galaxy A | 1080 × 2400 |
+| Huawei Pura 70 | 1256 × 2760 |
+| Huawei Pura 70 Pro · Pura 70 Ultra | 1260 × 2844 |
+| Huawei Mate 60 Pro | 1260 × 2720 |
+| Huawei P60 Pro | 1220 × 2700 |
+| Huawei nova 11 · nova 12 | 1084 × 2412 |
+| Huawei nova 12 Pro | 1224 × 2776 |
 
 When you change sizes, every item is rescaled and repositioned, so a board carries over between formats.
 
