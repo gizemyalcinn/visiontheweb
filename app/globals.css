@@ -267,6 +267,10 @@ p { text-wrap: pretty; }
 .ws-icon:disabled { opacity: .35; cursor: default; }
 .ws-export { min-height: 40px; padding: 8px 18px; margin-left: 6px; }
 .chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 12px; border: 1px solid var(--navy-3); border-radius: 999px; background: transparent; color: var(--paper); font-size: .9rem; font-weight: 600; }
+.phone-pick { display: inline-flex; max-width: 100%; }
+.phone-pick select { appearance: none; max-width: 100%; padding: 7px 34px 7px 14px; border: 1px solid var(--navy-3); border-radius: 999px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23F6F1E7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--paper); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; text-overflow: ellipsis; }
+.phone-pick select:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+.phone-pick option { color: #1B1240; background: #fff; }
 .chip small { font-size: .78rem; color: var(--on-navy-soft); font-weight: 500; font-variant-numeric: tabular-nums; }
 .chip:hover { border-color: var(--on-navy-soft); }
 .chip.is-on { background: var(--paper); color: var(--navy); border-color: var(--paper); }
