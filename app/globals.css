@@ -259,7 +259,9 @@ p { text-wrap: pretty; }
 
 /* =================== ATÖLYE =================== */
 .workshop { background: var(--navy); color: var(--paper); scroll-margin-top: 0; }
-.ws { position: relative; height: max(100svh, 720px); display: flex; flex-direction: column; }
+.ws { position: relative; height: max(100svh, 720px); display: flex; flex-direction: column; touch-action: manipulation; }
+/* panoya dokunurken tarayıcı sayfayı kaydırıp yakınlaştırmasın (iPad'de parçalar parmağın altında kaymasın) */
+@media (min-width: 761px) { .ws-board .konvajs-content { touch-action: none; } }
 .ws-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--navy-3); }
 .ws-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .ws-icon { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--paper); }
@@ -469,7 +471,8 @@ kbd { font-family: var(--grot); font-size: .8rem; font-weight: 600; padding: 2px
 
 @media (max-width: 1180px) {
   .ws-body { grid-template-columns: 78px 260px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-  .ws-insp { grid-column: 1 / -1; max-height: 240px; border-left: 0; border-top: 1px solid var(--navy-3); }
+  /* sabit yükseklik: seçim değişince panel büyüyüp küçülmesin, pano da onunla birlikte yeniden ölçeklenmesin */
+  .ws-insp { grid-column: 1 / -1; height: 240px; max-height: none; border-left: 0; border-top: 1px solid var(--navy-3); overscroll-behavior: contain; }
 }
 @media (max-width: 760px) {
   .ws { height: auto; }
