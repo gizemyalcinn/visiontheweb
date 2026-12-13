@@ -9,6 +9,7 @@
     "serve": "npx serve out -l 5529"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "gsap": "^3.15.1",
     "jspdf": "^4.2.1",
     "konva": "^9.3.22",

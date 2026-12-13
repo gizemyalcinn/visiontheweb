@@ -6,7 +6,7 @@
 
 Pick a layout, drop in your own photos, cut them into shapes and decorate them with paper‑craft extras.
 Then take the board home as a phone wallpaper, a desktop background, a social post or an A4 print.
-There's no account and no upload server: everything stays in your browser.
+No account is needed: as a guest, everything stays in your browser. Sign in with Google if you want your drafts saved privately to the cloud.
 
 [**Open the live site →**](https://visiontheweb.vercel.app) · [Türkçe](https://visiontheweb.vercel.app/tr/) · [English](https://visiontheweb.vercel.app/en/)
 
@@ -33,6 +33,7 @@ There's no account and no upload server: everything stays in your browser.
   - [Text, stickers and paper notes](#text-stickers-and-paper-notes)
   - [Board sizes and phone models](#board-sizes-and-phone-models)
   - [Download](#download)
+  - [Accounts and cloud drafts](#accounts-and-cloud-drafts)
   - [Edit together](#edit-together)
   - [Sticker maker with on‑device AI](#sticker-maker-with-on-device-ai)
   - [Glitter and highlighter](#glitter-and-highlighter)
@@ -60,7 +61,7 @@ There's no account and no upload server: everything stays in your browser.
 | **Real‑time co‑editing** | Share an invite link and edit the same board with a friend. The connection is peer‑to‑peer, so photos never touch a server. |
 | **On‑device background removal** | Turn any photo into a sticker. U²‑Netp runs in WebAssembly on your own CPU. |
 | **Bilingual** | A fully localised Turkish and English interface. Switching languages keeps your board. |
-| **Zero backend** | A static site with no accounts, cookies or analytics. Boards are autosaved to IndexedDB. |
+| **Optional cloud drafts** | Sign in with Google and every board autosaves as a private draft, photos included. Without an account, nothing leaves the browser. |
 
 ---
 
@@ -151,6 +152,24 @@ The export dialog shows a live preview and offers PNG (lossless), JPG and WEBP (
 
 <img src="docs/screenshots/export.webp" alt="Download dialog with a preview of the board and options for file type, resolution, hiding empty frames and file name" width="100%">
 
+### Accounts and cloud drafts
+
+Signing in is optional and uses Google only, through [Supabase Auth](https://supabase.com/docs/guides/auth) with the PKCE flow.
+
+- **Autosave:** shortly after every change, the board is saved to the user's draft, including the photos and stickers it uses and a small preview.
+- **My drafts:** a list of up to 50 boards that can be opened, renamed and deleted. Opening the site again continues the last draft, on any device.
+- **Work before sign‑in is kept:** a board made as a guest is carried through the Google redirect and becomes the first draft.
+- **Delete everything:** one button deletes the account, every draft and every photo.
+
+Security is enforced by the database, not by the page:
+
+- **Row Level Security** on the drafts table: a user can only read and change their own rows. The owner, timestamps and a 50‑draft limit are set by a trigger, whatever the client sends.
+- **Private photo storage:** one folder per user, no public URLs, file type and size limits, and a per‑user file cap. Downloads need the owner's session.
+- **Validated on load:** drafts go through the same sanitiser as messages from a co‑editing peer.
+- **Minimal data:** only the name, email and account ID are stored. The Google profile picture is not loaded.
+
+The full schema and its policies are in [`supabase/schema.sql`](supabase/schema.sql). Setup steps are in [`docs/accounts-setup.md`](docs/accounts-setup.md).
+
 ### Edit together
 
 **Together** creates an unguessable invite link. When a friend opens it, both browsers connect over WebRTC and edit the same board. You see each other's moves as they happen, and photos travel directly between the two peers.
@@ -203,8 +222,9 @@ On macOS, use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>. Rotation snaps to 0°, 
 
 ## Privacy by design
 
-- **No accounts, cookies, analytics or ads.**
-- **Photos are never uploaded.** They are stored only in the browser's IndexedDB, and boards are saved there automatically.
+- **No cookies, analytics or ads.** Accounts are optional.
+- **Guests upload nothing.** Their photos stay in the browser's IndexedDB.
+- **Signed‑in users' drafts are private.** They are stored on Supabase in the EU, readable only by their owner, and can be deleted at any time.
 - **Background removal runs locally** in WebAssembly.
 - **Co‑editing is peer‑to‑peer.** The public PeerJS broker only introduces the two browsers to each other.
 - A **“Delete my data in this browser”** button on the privacy page wipes everything in one click.
@@ -224,7 +244,8 @@ Next.js (static export)
       │    └─ UI layer                   transformer, centre guides
       ├─ state { format, bg, template, items, library, stickers }
       │    ├─ history                    snapshot / restore → undo · redo
-      │    └─ persistence                IndexedDB (state + image blobs), debounced
+      │    ├─ persistence                IndexedDB (state + image blobs), debounced
+      │    └─ cloud drafts               lib/cloud.js → Supabase (auth, Postgres, storage)
       ├─ renderDoc()                     the same drawing code renders previews,
       │                                  template thumbnails and full-size exports
       ├─ collaboration                   PeerJS data channel, validated messages
@@ -247,7 +268,8 @@ Next.js (static export)
 | PDF | [jsPDF 4](https://github.com/parallax/jsPDF) |
 | Co‑editing | [PeerJS 1.5](https://peerjs.com/) (WebRTC data channels) |
 | On‑device AI | [ONNX Runtime Web](https://onnxruntime.ai/) and U²‑Netp |
-| Storage | IndexedDB |
+| Storage | IndexedDB in the browser; Supabase Postgres and Storage for signed‑in drafts |
+| Auth | Supabase Auth with Google (PKCE) |
 | Fonts | 22 self‑hosted open‑licence typefaces (`.woff2`, Latin and Latin Extended subsets) |
 | Hosting | [Vercel](https://vercel.com/) |
 
@@ -271,6 +293,8 @@ components/
 lib/
   engine.js             the workshop: canvas, templates, tools, export, co-editing, AI
   strings.js            workshop UI copy (tr / en)
+  cloud.js              sign-in, drafts and private photo storage (Supabase)
+  cloud-config.js       public Supabase URL and publishable key
   i18n.js               landing page copy (tr / en)
   legal.js              privacy page copy (tr / en)
   icons.js              inline icon set
@@ -279,6 +303,7 @@ public/
   stickers/fluent/      Fluent Emoji 3D (MIT) and licence
   models/u2netp.onnx    background removal model (Apache 2.0)
 docs/screenshots/       images used in this README
+supabase/schema.sql     tables, Row Level Security, storage bucket and policies
 vercel.json             security headers
 ```
 
@@ -301,7 +326,9 @@ npm run dev        # http://localhost:5528
 | `npm run build` | Static export into `out/` |
 | `npm run serve` | Serves `out/` on port 5529 to check the production build |
 
-The build is fully static: `out/` can be hosted on any static file host. Co‑editing uses the public PeerJS broker, and the AI model is served from `public/models`, so no environment variables are needed.
+The build is fully static: `out/` can be hosted on any static file host. Co‑editing uses the public PeerJS broker, and the AI model is served from `public/models`.
+
+Accounts are off until a Supabase project is configured. To turn them on, follow [`docs/accounts-setup.md`](docs/accounts-setup.md). For local testing you can set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local`.
 
 ---
 
@@ -309,7 +336,7 @@ The build is fully static: `out/` can be hosted on any static file host. Co‑ed
 
 Every push to `main` deploys to Vercel. [`vercel.json`](vercel.json) adds these response headers:
 
-- A strict **Content‑Security‑Policy**. Scripts are limited to the site itself and to pinned versions of PeerJS and ONNX Runtime on jsDelivr. WebAssembly is allowed only for the AI model. Network access is limited to the PeerJS broker.
+- A strict **Content‑Security‑Policy**. Scripts are limited to the site itself and to pinned versions of PeerJS and ONNX Runtime on jsDelivr. WebAssembly is allowed only for the AI model. Network access is limited to the PeerJS broker and the site's own Supabase project.
 - **HSTS**, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, a restrictive `Permissions-Policy`, and `Cross-Origin-Opener-Policy`.
 - An `Access-Control-Allow-Origin` header restricted to the site's own origin.
 
